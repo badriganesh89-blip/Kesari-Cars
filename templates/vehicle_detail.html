@@ -1,0 +1,11 @@
+{% load static %}
+
+<h1>{{ vehicle.name }}</h1>
+
+<img src="{{ vehicle.image.url }}" width="400" />
+
+<p>Price: ₹{{ vehicle.price }}</p>
+
+<p>{{ vehicle.km_driven }} km • {{ vehicle.fuel_type }}</p>
+
+<a href="/">← Back</a>

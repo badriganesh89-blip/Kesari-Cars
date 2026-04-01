@@ -1,0 +1,135 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Kesari Cars | Used Cars & Bikes</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3" />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <img
+            src="{% static 'images/lord-ganesha.png' %}"
+            alt="Kesari Cars Logo"
+          />
+          <span>Kesari Cars</span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Inventory</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Find Your Next Ride</h1>
+        <p>Quality used cars and bikes at honest prices.</p>
+        <a href="#" class="btn-primary">Browse Inventory</a>
+      </div>
+    </section>
+
+    <section class="featured">
+      <h2>Featured Vehicles</h2>
+
+      <div class="vehicle-grid">
+        {% for vehicle in vehicles %}
+        <div class="vehicle-card">
+          {% if vehicle.image %}
+          <img
+            src="{{ vehicle.image.url }}"
+            alt="{{ vehicle.name }}"
+            loading="lazy"
+          />
+          {% else %}
+          <img src="{% static 'images/default-car.jpg' %}" alt="No Image" />
+          {% endif %}
+
+          <h3>{{ vehicle.name }}</h3>
+
+          <p class="price">₹{{ vehicle.price }}</p>
+
+          <p class="specs">
+            {% if vehicle.km_driven %} {{ vehicle.km_driven }} km {% else %} {{
+            vehicle.fuel_type }} {% endif %}
+          </p>
+
+          <a href="/vehicle/{{ vehicle.id }}/" class="btn-secondary"
+            >View Details</a
+          >
+        </div>
+        {% empty %}
+        <p style="text-align: center">No vehicles available.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="contact-cta">
+      <h2>Ready to Find Your Vehicle?</h2>
+      <p>Call us today or message us on WhatsApp.</p>
+
+      <div class="cta-buttons">
+        <a href="tel:+919032211112" class="call-btn">Call Now</a>
+        <a href="#" class="whatsapp-btn">WhatsApp</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-col">
+          <h3>Kesari Cars</h3>
+          <p>Reliable used cars and bikes at honest prices.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li>Home</li>
+            <li>Inventory</li>
+            <li>About</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+
+          <p><span class="contact-label">Phone:</span> +91 90322 11112</p>
+          <p><span class="contact-label">Email:</span> info@kesaricars.com</p>
+          <p><span class="contact-label">Location:</span> Vijayawada</p>
+
+          <div class="social-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-whatsapp"></i>
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+        </div>
+      </div>
+
+      <p class="copyright">© 2026 Kesari Cars</p>
+    </footer>
+  </body>
+</html>
